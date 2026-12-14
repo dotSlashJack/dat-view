@@ -1,0 +1,330 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #1e1e1e;
+    color: #eee;
+}
+
+#header {
+    height: 36px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #2c2c2c;
+    border-bottom: 1px solid #444;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+#header label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#scaleSlider {
+    width: 110px;
+    accent-color: #888;
+    cursor: pointer;
+}
+
+.header-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-center {
+    font-weight: 600;
+}
+
+#statusInfo {
+    font-weight: 400;
+    color: #aaa;
+}
+
+#scaler {
+    width: 52px;
+    background: #1e1e1e;
+    color: #eee;
+    border: 1px solid #555;
+    border-radius: 3px;
+    padding: 2px 4px;
+}
+
+.button {
+    background: #3d3d3d;
+    color: #eee;
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.button:hover:not(:disabled) {
+    background: #4f4f4f;
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+}
+
+#canvasContainer {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 1fr 14px;
+    grid-template-rows: 1fr 14px;
+    overflow: hidden;
+}
+
+#canvasStage {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.scrollbar {
+    position: relative;
+    background: #252526;
+    user-select: none;
+}
+
+.scrollbar-v {
+    border-left: 1px solid #3a3a3a;
+}
+
+.scrollbar-h {
+    border-top: 1px solid #3a3a3a;
+}
+
+.scrollbar-thumb {
+    position: absolute;
+    background: #5a5a5a;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.scrollbar-thumb:hover,
+.scrollbar-thumb.active {
+    background: #787878;
+}
+
+.scrollbar-v .scrollbar-thumb {
+    left: 2px;
+    right: 2px;
+    min-height: 24px;
+}
+
+.scrollbar-h .scrollbar-thumb {
+    top: 2px;
+    bottom: 2px;
+    min-width: 24px;
+}
+
+#scrollCorner {
+    background: #252526;
+    border-left: 1px solid #3a3a3a;
+    border-top: 1px solid #3a3a3a;
+}
+
+#canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#canvas.dragging {
+    cursor: grabbing;
+}
+
+#tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 15, 15, 0.88);
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-line;
+    z-index: 10;
+}
+
+#sidePane {
+    width: 260px;
+    background: #252526;
+    border-left: 1px solid #444;
+    padding: 12px;
+    overflow-y: auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#sidePane.collapsed {
+    display: none;
+}
+
+.pane-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.pane-section h3 {
+    margin: 0;
+    font-size: 13px;
+    color: #ccc;
+}
+
+.pane-section label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+    color: #bbb;
+    padding-bottom: 20px;
+}
+
+.pane-section label.toggle-label {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.pane-section .toggle-label input[type="checkbox"] {
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.pane-section select,
+.pane-section input {
+    background: #1e1e1e;
+    color: #eee;
+    border: 1px solid #555;
+    border-radius: 3px;
+    padding: 4px 6px;
+}
+
+.pane-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.criteria-count {
+    font-size: 12px;
+    color: #aaa;
+}
+
+#dropTarget {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 30, 30, 0.85);
+    border: 4px dashed #888;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    z-index: 100;
+}
+
+#dropTarget[hidden],
+#helpModal[hidden] {
+    display: none;
+}
+
+#helpModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: grid;
+    place-items: center;
+    z-index: 100;
+}
+
+#helpContent {
+    background: #2c2c2c;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 20px 24px;
+    max-width: 440px;
+    line-height: 1.5;
+}
+
+.pane-section label.checkbox-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.criteria-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.criterion-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #1e1e1e;
+    border: 1px solid #444;
+    border-radius: 3px;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+.criterion-line {
+    flex-shrink: 0;
+    color: #ccc;
+}
+
+.criterion-item select.criterion-value {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    padding: 2px 4px;
+}
+
+.criterion-remove {
+    background: none;
+    border: none;
+    color: #bbb;
+    cursor: pointer;
+    padding: 0 2px;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.criterion-remove:hover {
+    color: #fff;
+}

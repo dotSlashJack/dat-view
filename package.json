@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

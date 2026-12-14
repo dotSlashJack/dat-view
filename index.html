@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dat viewer</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+</head>
+
+<body>
+    <header id="header">
+        <div class="header-group">
+            <label>
+                Scale:
+                <input type="range" id="scaleSlider" value="6" min="1" max="100" step="1" />
+                <input type="number" id="scaler" value="6" min="1" max="100" step="1" />
+            </label>
+            <button id="fitBtn" class="button">Fit</button>
+        </div>
+
+        <div class="header-group header-center">
+            <span id="fileInfo">No file loaded</span>
+            <span id="statusInfo"></span>
+            <!-- <button id="reloadBtn" class="button" disabled>Reload</button> -->
+
+        </div>
+
+        <div class="header-group">
+            <input type="file" id="fileInput" accept=".dat" hidden />
+            <label for="fileInput" class="button">Load</label>
+            <button id="togglePaneBtn" class="button">Show/Hide Controls</button>
+            <button id="helpBtn" class="button">?</button>
+        </div>
+    </header>
+
+    <main id="workspace">
+        <div id="canvasContainer">
+            <div id="canvasStage">
+                <canvas id="canvas"></canvas>
+                <div id="tooltip" hidden></div>
+            </div>
+            <div id="vScrollbar" class="scrollbar scrollbar-v">
+                <div id="vThumb" class="scrollbar-thumb"></div>
+            </div>
+            <div id="hScrollbar" class="scrollbar scrollbar-h">
+                <div id="hThumb" class="scrollbar-thumb"></div>
+            </div>
+            <div id="scrollCorner"></div>
+        </div>
+
+        <aside id="sidePane">
+            <div class="pane-section">
+                <h3>Display & Row Visibility</h3>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="showDirectionToggle" />
+                    Show carriage direction by row
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="hideXferToggle" />
+                    Hide xfer-only rows
+                </label>
+                <label class="checkbox-row">
+                    <input type="checkbox" id="hideOtherToggle" />
+                    Hide other non-knitting rows
+                </label>
+                <div class="pane-actions">
+                    <button id="recollapseBtn" class="button">Re-collapse All</button>
+                </div>
+            </div>
+
+            <div class="pane-section">
+                <h3>Focus by Option Lines</h3>
+                <label>
+                    Line
+                    <select id="optionLineSelect"></select>
+                </label>
+                <label>
+                    Value
+                    <select id="optionValueSelect" disabled></select>
+                </label>
+                <div class="pane-actions">
+                    <button id="addCriterionBtn" class="button" disabled>Add Criterion</button>
+                    <button id="clearCriteriaBtn" class="button" disabled>Clear Criteria</button>
+                </div>
+
+                <div id="criteriaList" class="criteria-list"></div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="knitOnlyOptionFilter" />
+                    Knitting rows only (ignore xfers)
+                </label>
+                <div class="pane-actions">
+                    <button id="applyOptionFilterBtn" class="button" disabled>Focus Rows</button>
+                    <span id="criteriaCount" class="criteria-count">0 criteria</span>
+                </div>
+                <div class="pane-actions">
+                    <button id="clearRowHighlightBtn" class="button" disabled>Clear Highlight</button>
+                </div>
+            </div>
+
+            <div class="pane-section">
+                <h3>Highlight by Operation</h3>
+                <label>
+                    Operation
+                    <select id="stitchValueSelect" disabled></select>
+                </label>
+                <div class="pane-actions">
+                    <button id="applyStitchFilterBtn" class="button" disabled>Focus Pixels</button>
+                    <button id="clearPixelHighlightBtn" class="button" disabled>Clear Highlight</button>
+                </div>
+            </div>
+
+            <!-- <div class="pane-section">
+                <h3>Active Matches</h3>
+                <p id="matchSummary">None</p>
+            </div> -->
+        </aside>
+    </main>
+
+    <div id="dropTarget" hidden>Drop .dat file to open</div>
+
+    <div id="helpModal" hidden>
+        <div id="helpContent">
+            <h2>dat viewer</h2>
+            <p>Viewer for uncompressed Shima Seiki <code>.dat</code> files.</p>
+            <ul>
+                <li><strong>Pan:</strong> Click and drag on the canvas or use the scroll bars.</li>
+                <li><strong>Zoom:</strong> Scroll wheel (zooms toward cursor) or use the Scale input.</li>
+                <li><strong>Inspect:</strong> Hover over pixels to see coordinates, option lines, and stitch names.</li>
+                <li><strong>Highlight:</strong> Open the Inspector pane to highlight rows by option line or stitch
+                    value.</li>
+            </ul>
+            <p>Click anywhere to close.</p>
+            <p>Thanks to the CMU textiles lab for creating the first version of this.</p>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
